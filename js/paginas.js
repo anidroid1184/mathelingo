@@ -1,7 +1,11 @@
-// Práctica, biblioteca y perfil
+// Mundos, práctica, biblioteca y perfil
 import { TEMAS } from './generador.js';
-import { LECCIONES, REGLAS, GLOSARIO, FUENTES } from './curso.js';
-const barra = n => `<div class="barra"><i style="width:${n}%"></i></div>`;
+import { portada } from './mapa.js';
+import { LECCIONES, CAPITULOS, REGLAS, GLOSARIO, FUENTES } from './curso.js';
+const barra = n => `<div class="barrita"><i style="width:${n}%"></i></div>`;
+function mundos(el) {
+  el.innerHTML = `<h1 tabindex="-1">Los doce mundos</h1><div class="in"><p>De contar a la ingeniería. Cada mundo usa lo que aprendiste en los anteriores.</p><ol class="cartuchos">${CAPITULOS.map((c, i) => `<li class="${c.listo ? 'listo' : ''}"><img src="${portada(i)}" alt="" width="56" height="34"><h2>${i + 1}. ${c.n}</h2><p>${c.t}</p><p class="uso"><b>Para qué</b> ${c.p}</p>${c.listo ? '<a class="ir" href="#">Jugar</a>' : `<em>${i === 1 ? 'Es el que sigue' : 'En camino'}</em>`}</li>`).join('')}</ol></div>`;
+}
 function practica(el, { P, dominio, dia }) {
   const visto = Object.keys(TEMAS).filter(k => P.temas[k].length), hoy = P.reto === dia();
   el.innerHTML = `<h1 tabindex="-1">Práctica</h1><div class="in"><div class="tres"><a class="gran" href="#reto"><h2>Reto del día</h2><p>8 ejercicios de todo un poco. Cambian cada día.</p><b>${hoy ? 'Hecho hoy' : '+30 XP'}</b></a><a class="gran coral" href="#rayo"><h2>Relámpago</h2><p>60 segundos de cuentas. ¿Cuántas alcanzas?</p><b>Récord: ${P.mejor}</b></a>${visto.length ? '<a class="gran menta" href="#flojos"><h2>Lo que más te cuesta</h2><p>Ejercicios de tus tres temas más flojos.</p><b>8 ejercicios</b></a>' : ''}</div>
@@ -24,4 +28,4 @@ function perfil(el, { P, racha, dominio, dia, UNO, guardar, limpio, ventana, nav
   $('pr').onclick = () => ventana('Recuperar avance', '<p>Pega el código. Reemplaza el avance de este equipo.</p><textarea id="cod" rows="5" aria-label="Código"></textarea><p id="cer" aria-live="polite"></p><button class="ir" id="cok">Recuperar</button>', (v, c) => { v.querySelector('#cok').onclick = () => { let s = null; try { s = limpio(JSON.parse(atob(v.querySelector('#cod').value.trim()))); } catch (e) {} if (s) { c(); cambia(s); } else v.querySelector('#cer').textContent = 'Ese código no es válido. Cópialo completo otra vez.'; }; });
   $('pb').onclick = () => ventana('¿Borrar todo?', '<p>Se borran tus lecciones, racha y récords de este navegador. No se puede deshacer.</p><button class="ir" id="bok">Borrar todo</button>', (v, c) => { v.querySelector('#bok').onclick = () => { c(); cambia(limpio({ hecho: {}, dias: [] })); }; });
 }
-export const PAGINAS = { practica, biblioteca, perfil };
+export const PAGINAS = { mundos, practica, biblioteca, perfil };

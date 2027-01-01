@@ -1,5 +1,5 @@
 // Contenido. En las preguntas la primera opción es la correcta: la app las mezcla.
-// Pasos: '3d' (manipular), 'q' (opciones), 'gen' (ejercicio inventado), 'une' (parejas) y 'orden' (tocar la cuenta que va primero).
+// Pasos: '3d' (manipular piezas en el lienzo; el nombre viene de la primera versión), 'q' (opciones), 'gen' (ejercicio inventado), 'une' (parejas) y 'orden' (tocar la cuenta que va primero).
 const q = (h, ops, por, pista) => ({ t: 'q', h, ops, por, pista }), gen = i => ({ t: 'gen', i });
 const mas = (k, n, t) => ({ b: t || (n > 0 ? `+${n}` : `−${-n}`), f: s => ({ ...s, [k]: s[k] + n }) });
 const N = n => String(n).replace('-', '−');
@@ -84,7 +84,7 @@ export const LECCIONES = [
   q('¿Por qué {1/4} + {2/4} no es {3/8}?', ['Porque los pedazos siguen siendo cuartos', 'Porque 4 + 4 no es 8', 'Porque falta multiplicar'], 'Tienes 3 pedazos del mismo tamaño: {3/4}. El número de abajo es el nombre del pedazo y no se suma.'),
   { t: '3d', e: 'cortes', h: 'Pedazos de distinto tamaño', p: 'Un medio y un tercio no se pueden contar juntos porque no miden igual. Busca un corte que les sirva a los dos.', s: { p: [1, 2], q: [1, 3], n: 4 }, ctl: [{ k: 'n', l: 'Cortar en partes iguales', min: 2, max: 12 }], form: s => s.n % 6 ? `Con ${s.n}, los bordes no coinciden` : `{1/2} = {${s.n / 2}/${s.n}} y {1/3} = {${s.n / 3}/${s.n}}`, meta: 'Haz que los cortes caigan justo en los bordes de los dos colores.', ok: s => s.n % 6 === 0, si: 'Con 6 partes, {1/2} son 3 y {1/3} son 2. En total, {5/6}. El 6 es el denominador común.' },
   gen(1), gen(1),
-  { t: '3d', e: 'arreglo', h: 'La mitad de un tercio', p: 'Multiplicar fracciones es tomar una parte de otra parte. El bloque completo tiene 2 filas y 3 columnas: 6 cubos.', s: { f: 2, c: 3, k: 0, mf: 2, mc: 3 }, ctl: [{ b: 'Tomar {1/3}: una columna', f: s => s.c === 3 ? { ...s, c: 1 } : s }, { b: 'De eso, tomar {1/2}: una fila', f: s => s.c === 1 ? { ...s, f: 1 } : { ...s, aviso: 'Primero toma el tercio.' } }], form: s => s.f === 1 ? '{1/2} × {1/3} = {1/6}' : s.c === 1 ? 'Te quedan 2 de 6 cubos: {1/3}' : '6 de 6 cubos', meta: 'Toma la mitad de un tercio.', ok: s => s.f === 1 && s.c === 1, si: 'Quedó 1 cubo de 6. Arriba por arriba y abajo por abajo.' },
+  { t: '3d', e: 'arreglo', h: 'La mitad de un tercio', p: 'Multiplicar fracciones es tomar una parte de otra parte. El bloque completo tiene 2 filas y 3 columnas: 6 cubos.', s: { f: 2, c: 3, k: 0, mf: 2, mc: 3, fijo: 1 }, ctl: [{ b: 'Tomar {1/3}: una columna', f: s => s.c === 3 ? { ...s, c: 1 } : s }, { b: 'De eso, tomar {1/2}: una fila', f: s => s.c === 1 ? { ...s, f: 1 } : { ...s, aviso: 'Primero toma el tercio.' } }], form: s => s.f === 1 ? '{1/2} × {1/3} = {1/6}' : s.c === 1 ? 'Te quedan 2 de 6 cubos: {1/3}' : '6 de 6 cubos', meta: 'Toma la mitad de un tercio.', ok: s => s.f === 1 && s.c === 1, si: 'Quedó 1 cubo de 6. Arriba por arriba y abajo por abajo.' },
   gen(2), gen(2),
   q('¿Cuántos pedazos de {1/4} caben en 3 tortas?', ['12', '3', '{3/4}'], '3 ÷ {1/4} = 3 × 4 = 12. Dividir entre una fracción es multiplicar por la fracción volteada.')
 ] },

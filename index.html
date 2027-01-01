@@ -1,31 +1,24 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Mathelingo</title>
-<meta name="description" content="Aprende matemáticas desde cero, en español y con piezas 3D que puedes mover: de contar hasta las ecuaciones diferenciales.">
-<meta property="og:title" content="Mathelingo"><meta property="og:description" content="Aprende matemáticas desde cero, moviendo piezas en 3D."><meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2b5cff">
+<meta name="description" content="Aprende matemáticas desde cero, en español, recorriendo un mundo de pixel art: de contar hasta las ecuaciones diferenciales.">
+<meta property="og:title" content="Mathelingo"><meta property="og:description" content="Aprende matemáticas desde cero, recorriendo un mundo de pixel art."><meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f6f78">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="estilo.css">
-</head><body class="en-ruta">
-<canvas id="gl" tabindex="0" aria-label="Escena en 3D. Se gira con las flechas."></canvas>
-<div id="inicio">
-  <header class="arriba"><b class="logo">Mathelingo</b><span class="dato" id="racha"></span><span class="dato" id="xp"></span></header>
-  <main id="ruta"><div class="heroe"><h1>Matemáticas desde cero</h1><p id="lema">De contar hasta las ecuaciones diferenciales, moviendo piezas con tus manos.</p><div class="fila"><button class="ir" id="seguir">Empezar</button><button id="vermapa">Ver el mapa</button></div></div><div id="nodos"></div></main>
-  <section id="mapa" tabindex="-1"><div class="in"><h2>El mapa completo</h2><p>Doce capítulos, de contar a la ingeniería. Cada uno usa lo que aprendiste en los anteriores.</p><ol id="caps"></ol></div></section>
-</div>
+</head><body class="en-mapa">
+<header id="cab"><a class="logo" href="#"><span id="logo"></span>Mathelingo</a><nav id="nav" aria-label="Principal"><a href="#">Mapa</a><a href="#mundos">Mundos</a><a href="#practica">Práctica</a><a href="#biblioteca">Biblioteca</a><a href="#perfil">Perfil</a></nav></header>
+<main id="inicio">
+  <section class="vent isla"><div class="barra"><h2>Mundo 1: Números y operaciones</h2><span id="van"></span></div><div id="tierra"><canvas id="lienzo" aria-hidden="true"></canvas><div id="nodos"></div></div></section>
+  <section class="vent ficha"><div class="barra"><h2 id="fdonde"></h2></div><div class="cont"><div id="fich" aria-live="polite"></div><div class="fila"><button class="ir" id="entrar"></button><button id="ant" aria-label="Lección anterior">◄</button><button id="sig" aria-label="Lección siguiente">►</button></div></div></section>
+</main>
 <main id="pagina" hidden></main>
-<nav id="nav" aria-label="Principal">
-  <a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a3 3 0 1 1 0-6h11a4 4 0 0 0 0-8H9"/><circle cx="6" cy="6" r="2.500"/></svg>Ruta</a>
-  <a href="#practica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h6M8 4v6M14 7h6M5 15l5 5M10 15l-5 5M14 16h6M14 19.500h6"/></svg>Práctica</a>
-  <a href="#biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg>Biblioteca</a>
-  <a href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9.500v1M15 9.500v1M9 14.500q3 2.500 6 0"/></svg>Perfil</a>
-</nav>
-<div id="clase" hidden>
-  <div class="tope"><button class="x" id="salir" aria-label="Salir de la lección">✕</button><div class="avance" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
-  <div id="vista"><div id="marcas"></div><div class="cam"><button id="varriba">Vista</button><button id="vmas" aria-label="Acercar">+</button><button id="vmenos" aria-label="Alejar">−</button></div></div>
-  <section class="panel"><div class="corre" id="panel"></div><div class="pie" id="pie"><div id="aviso" aria-live="polite"></div><div class="fila"><button class="suave" id="saltar">Saltar</button><button class="ir" id="sigue"></button></div></div></section>
-</div>
-<div id="ventana" hidden><div class="carta" role="dialog" aria-modal="true" aria-labelledby="vt"><h2 id="vt"></h2><div id="vc"></div><button class="suave" id="vx">Cerrar</button></div></div>
+<main id="clase" hidden>
+  <div class="vent sala"><div class="barra"><h2 id="tema"></h2><button id="salir" aria-label="Salir de la lección">✕</button></div><div class="bloques" role="progressbar" aria-label="Avance de la lección" aria-valuemin="0" aria-valuemax="100" id="avance"></div>
+    <div class="mesa"><div id="vista"><div id="marcas"></div></div><div class="corre" id="panel"></div></div>
+    <div class="dialogo" id="pie"><span id="retrato"></span><div id="aviso" aria-live="polite"></div><div class="fila"><button class="suave" id="saltar">Saltar</button><button class="ir" id="sigue"></button></div></div></div>
+</main>
+<div id="ventana" hidden><div class="vent" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="barra"><h2 id="vt"></h2><button id="vx" aria-label="Cerrar">✕</button></div><div class="cont" id="vc"></div></div></div>
 <noscript>Mathelingo necesita JavaScript para funcionar.</noscript>
 <script type="module" src="js/app.js"></script>
 </body></html>
