@@ -1,1 +1,12 @@
-{"name":"mathelingo","private":true,"type":"module","scripts":{"test":"node --test"}}
+{
+  "name": "mathelingo",
+  "version": "2.0.0",
+  "description": "Retro 2D web app to learn mathematics from zero to engineering level",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}
