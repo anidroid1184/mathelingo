@@ -9,7 +9,7 @@ test('los ejercicios inventados tienen la respuesta correcta', () => {
 });
 test('cada cifra por la que se pregunta aparece una sola vez', () => { for (let n = 0; n < 500; n++) { const e = ejercicio('valor', semilla(n), 0), [, a, d] = /número (\d+).*el (\d)\?/.exec(e.h); assert.equal([...a].filter(x => x === d).length, 1, e.h); } });
 test('leer respuestas', () => { assert.equal(leer('−3'), -3); assert.equal(leer('0,5'), .5); assert.equal(leer('3/4'), .75); for (const x of ['', '3/0', '1,2,3', '−', '5/']) assert.ok(Number.isNaN(leer(x))); });
-test('las metas 3D se pueden cumplir y no vienen cumplidas', () => {
+test('las metas de las piezas se pueden cumplir y no vienen cumplidas', () => {
   for (const l of LECCIONES) for (const p of l.pasos.filter(p => p.t === '3d')) { const fin = s => { let n; while (p.sigue && (n = p.sigue(s))) s = n; return p.tope ? p.tope(s) : s; }, vistos = new Set(); let cola = [fin(p.s)], ok = false; assert.ok(!p.ok(p.s), p.h);
     while (cola.length && !ok && vistos.size < 60000) { const sig = []; for (const s of cola) { if (p.ok(s)) { ok = true; break; } const hijos = p.ctl.flatMap(c => c.f ? [c.f(s)] : Array.from({ length: c.max - c.min + 1 }, (_, i) => ({ ...s, [c.k]: c.min + i }))); for (const h of hijos) { const { aviso, ...z } = fin(h), k = JSON.stringify(z); if (!vistos.has(k)) { vistos.add(k); sig.push(z); } } } cola = sig; }
     assert.ok(ok, `${l.id}: ${p.h}`); }
