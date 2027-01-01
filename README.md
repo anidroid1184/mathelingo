@@ -95,6 +95,8 @@ To add a lesson, add an object to `LECCIONES` in `js/curso.js`. To add a piece, 
 
 ## Versioning
 
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 The project follows [Semantic Versioning](https://semver.org). Each feature or fix goes in its own commit, written as a [Conventional Commit](https://www.conventionalcommits.org), and each version is described in [CHANGELOG.md](CHANGELOG.md).
 
 ## Roadmap

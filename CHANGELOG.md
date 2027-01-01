@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Security
+
+- Automatic checks on every change: commit messages, versions, secrets, packages with known vulnerabilities and code analysis.
+
 ## [2.0.0] - 2027-01-01
 
 A new look: from 3D to retro 2D pixel art. Progress saved with version 1 is kept.
@@ -31,5 +37,6 @@ A new look: from 3D to retro 2D pixel art. Progress saved with version 1 is kept
 - Installable app that works offline.
 - Automated tests on GitHub Actions.
 
+[Unreleased]: https://github.com/anidroid1184/mathelingo/compare/v2.0.0...HEAD
 [2.0.0]: https://github.com/anidroid1184/mathelingo/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/anidroid1184/mathelingo/releases/tag/v1.0.0
+[1.0.0]: https://github.com/anidroid1184/mathelingo/tree/ebcadb4877b18d376320d4b8f0fb97b4ad29c283
