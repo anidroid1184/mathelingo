@@ -1,71 +1,58 @@
 # Mathelingo
 
-App web para aprender matemáticas desde cero, en español, moviendo piezas en 3D.
+A retro, pixel-art web app to learn mathematics from zero to engineering level by moving the pieces yourself. Lessons are in Spanish.
 
-**Ábrela aquí:** https://anidroid1184.github.io/mathelingo/
+![Chapter 1 drawn as a game world map](docs/map.png)
 
-Desde el navegador del celular se puede instalar como app, y funciona sin internet después de la primera visita.
+**Live site:** https://anidroid1184.github.io/mathelingo/ (available once GitHub Pages is enabled for this repository). On a phone it can be installed as an app, and it works offline after the first visit.
 
-![Portada de Mathelingo](docs/portada.jpg)
+## Why it exists
 
-## Por qué existe
+Many people get lost in algebra or calculus because something earlier never became clear: fractions, signs, or what an *x* means. Mathelingo starts at counting and takes nothing for granted. You see each idea first as a piece you can move, and then as numbers. The path leads up to the mathematics of an engineering degree.
 
-Muchas personas se pierden en álgebra o en cálculo porque algo de antes nunca quedó claro: las fracciones, los signos, qué quiere decir una x. Mathelingo empieza en contar y no da nada por sabido. Cada idea se ve primero con una pieza que puedes mover, y después con números. El camino llega hasta las matemáticas de una carrera de ingeniería.
+## What is inside
 
-## Qué trae hoy
+Chapter 1, *Numbers and operations*, is complete: 12 lessons and a final exam.
 
-El capítulo 1, Números y operaciones, completo: 12 lecciones y un examen.
-
-| | Lección | Lo que mueves |
+| | Lesson | What you move |
 |---|---|---|
-| 1 | Contar y agrupar | Unidades, decenas y centenas que se juntan solas |
-| 2 | Sumar | Uno, la mascota, salta en la recta numérica |
-| 3 | Restar | Una decena que se desarma |
-| 4 | Multiplicar | Rectángulos de cubos que se giran y se cortan |
-| 5 | Dividir | Bolas que se reparten en cajas |
-| 6 | Números negativos | Saltos debajo del cero y fichas que se anulan |
-| 7 | Fracciones | Tortas que se cortan y se comparan |
-| 8 | Cuentas con fracciones | Cortes que les sirven a dos fracciones |
-| 9 | Decimales y porcentajes | Una placa de cien cuadritos |
-| 10 | Potencias y raíces | Cuadrados y cubos de verdad |
-| 11 | Qué va primero | Tocar la operación que se resuelve primero |
-| 12 | La caja misteriosa | Una balanza para resolver las primeras ecuaciones |
+| 1 | Counting and grouping | Ones, tens and hundreds that join by themselves |
+| 2 | Adding | Uno, the mascot, jumps along the number line |
+| 3 | Subtracting | A ten that breaks apart |
+| 4 | Multiplying | Rectangles of blocks that you turn and cut |
+| 5 | Dividing | Balls shared out into boxes |
+| 6 | Negative numbers | Jumps below zero and tokens that cancel out |
+| 7 | Fractions | Pies that you cut and compare |
+| 8 | Operations with fractions | Cuts that suit two fractions at once |
+| 9 | Decimals and percentages | A plate of one hundred squares |
+| 10 | Powers and roots | Squares and cubes built from blocks |
+| 11 | What goes first | Tap the operation that is solved first |
+| 12 | The mystery box | A balance that solves your first equations |
 
-- **Cada respuesta se califica y se explica.** Los ejercicios de escribir dan una pista antes del segundo intento, y lo que fallas vuelve al final de la lección con otros números.
-- **Examen para adelantar.** Si ya sabes el capítulo, apruebas con 10 de 12.
-- **Práctica sin fin.** Los ejercicios se inventan en el momento: por tema, reto del día, relámpago de 60 segundos y lo que más te cuesta.
-- **Biblioteca** con reglas, glosario y libros gratuitos, y **perfil** con nivel, racha y dominio de cada tema.
+- **Every answer is checked and explained.** Written exercises give a hint before the second try, and what you miss comes back at the end of the lesson with other numbers.
+- **An exam to skip ahead.** If you already know the chapter, 10 out of 12 passes it.
+- **Endless practice.** Exercises are generated on the spot: by topic, daily challenge, 60-second lightning round, and your weakest topics.
+- **Library and profile.** Rules, glossary and free books, plus your level, streak and mastery of each topic.
 
-| La ruta | Fracciones |
+## Screenshots
+
+| Negative numbers | Fractions |
 |---|---|
-| ![Ruta de lecciones](docs/ruta.jpg) | ![Lección de fracciones](docs/fracciones.jpg) |
-| **Números negativos** | **Potencias** |
-| ![Recta numérica](docs/recta.jpg) | ![Cubo de cubos](docs/potencias.jpg) |
-| **La primera ecuación** | **Práctica** |
-| ![Balanza con una caja x](docs/balanza.jpg) | ![Práctica](docs/practica.jpg) |
-| **Biblioteca** | **Perfil** |
-| ![Biblioteca](docs/biblioteca.jpg) | ![Perfil](docs/perfil.jpg) |
+| ![Uno standing at minus two on the number line](docs/negatives.png) | ![A pie cut in eight parts with three taken](docs/fractions.png) |
+| **The first equation** | **Worlds** |
+| ![A balance with a mystery box](docs/balance.png) | ![The chapters shown as game cartridges](docs/worlds.png) |
+| **Practice** | **Library** |
+| ![Practice modes and topics](docs/practice.png) | ![Rules of the chapter](docs/library.png) |
+| **Profile** | |
+| ![Level, streak and mastery](docs/profile.png) | |
 
-## El mapa completo
+On a phone:
 
-1. Números y operaciones (disponible)
-2. Álgebra
-3. Geometría
-4. Estadística y probabilidad
-5. Funciones y trigonometría
-6. Cálculo diferencial
-7. Cálculo integral
-8. Cálculo avanzado
-9. Álgebra lineal
-10. Cálculo multivariado
-11. Ecuaciones diferenciales
-12. Matemáticas para ingeniería
+<img src="docs/phone-map.png" width="280" alt="World map on a phone"> <img src="docs/phone-lesson.png" width="280" alt="Negative numbers lesson on a phone">
 
-![Mapa de capítulos](docs/mapa.jpg)
+## Getting started
 
-## Cómo clonarlo y usarlo
-
-No hay que compilar ni instalar dependencias. Solo necesitas un servidor de archivos, porque el navegador no carga módulos desde `file://`.
+There is nothing to compile and there are no dependencies. You only need a file server, because browsers do not load modules from `file://`.
 
 ```bash
 git clone https://github.com/anidroid1184/mathelingo.git
@@ -73,39 +60,65 @@ cd mathelingo
 python3 -m http.server 8000
 ```
 
-Abre http://localhost:8000.
+Open http://localhost:8000.
 
-Para correr las pruebas necesitas Node 22 o más nuevo:
+### Tests
+
+The tests need Node 22 or newer:
 
 ```bash
 node --test
 ```
 
-Las pruebas resuelven miles de ejercicios inventados por otro camino para confirmar las respuestas, y comprueban que cada meta 3D se puede cumplir.
+They solve thousands of generated exercises by a second method to confirm the answers, and check that every goal in the lessons can be reached. GitHub Actions runs them on every push.
 
-## Cómo está organizado
+## Project structure
 
-| Archivo | Qué hace |
+Plain JavaScript modules and Canvas 2D. The code and its comments are in Spanish.
+
+| File | What it does |
 |---|---|
-| `js/curso.js` | Lecciones, mapa, reglas, glosario y fuentes |
-| `js/generador.js` | Ejercicios que se inventan, con pista y explicación |
-| `js/orden.js` | Qué operación se puede resolver primero |
-| `js/manipulables.js` | Las escenas 3D, una por idea |
-| `js/piezas.js` | Cubos, mascota e iconos |
-| `js/escena.js` | Cámara, luces y la ruta en 3D |
-| `js/app.js` | Navegación, pasos de cada lección y avance |
-| `js/paginas.js` | Práctica, biblioteca y perfil |
+| `js/curso.js` | Lessons, chapters, rules, glossary and sources |
+| `js/generador.js` | Generated exercises with their hint and explanation |
+| `js/orden.js` | Which operation can be solved first |
+| `js/pixel.js` | Palette, sprites and pixel drawing helpers |
+| `js/escenas.js` | The 2D interactive pieces, one per idea |
+| `js/mapa.js` | The world map and the chapter covers |
+| `js/lienzo.js` | The canvas: pixel scale, labels and animation loop |
+| `js/app.js` | Navigation, lesson steps and progress |
+| `js/paginas.js` | Worlds, practice, library and profile |
+| `js/sonido.js` | Chiptune sounds |
+| `sw.js` | Offline copy of the app |
+| `test/` | Tests for the content and the exercise generator |
 
-Para agregar una lección, suma un objeto a `LECCIONES` en `js/curso.js`. Si cambias archivos, sube el número de la memoria sin conexión en `sw.js`.
+To add a lesson, add an object to `LECCIONES` in `js/curso.js`. To add a piece, add a scene to `js/escenas.js`. When you change any file of the app, raise the cache number in `sw.js`.
 
-## Planes a futuro
+## Versioning
 
-- El capítulo 2, Álgebra, y luego el resto del mapa.
-- Más dinámicas en 3D: gráficas de funciones, sólidos y superficies.
-- Seguir mejorando el diseño y los sonidos.
-- Un servicio web con registro para guardar el avance y seguirlo desde cualquier equipo. Hoy el avance vive en el navegador.
-- Revisión del contenido por docentes de matemáticas.
+The project follows [Semantic Versioning](https://semver.org). Each feature or fix goes in its own commit, written as a [Conventional Commit](https://www.conventionalcommits.org), and each version is described in [CHANGELOG.md](CHANGELOG.md).
 
-## Créditos
+## Roadmap
 
-3D con [three.js](https://threejs.org) (licencia MIT). Tipografías Baloo 2 y Nunito (licencia OFL). Las licencias están en `lib/` y `fonts/`.
+1. Numbers and operations (available)
+2. Algebra (next)
+3. Geometry
+4. Statistics and probability
+5. Functions and trigonometry
+6. Differential calculus
+7. Integral calculus
+8. Advanced calculus
+9. Linear algebra
+10. Multivariable calculus
+11. Differential equations
+12. Mathematics for engineering
+
+Also planned:
+
+- New pieces for graphs, solids and surfaces.
+- Further work on the design and the sounds.
+- A web service with accounts that saves progress and lets you follow it from any device. Today progress lives in the browser.
+- A review of the content by mathematics teachers.
+
+## Credits
+
+Fonts: [Jersey 15](https://fonts.google.com/specimen/Jersey+15) and [IBM Plex Sans](https://www.ibm.com/plex/), both under the SIL Open Font License. Their licenses are in `fonts/`.
